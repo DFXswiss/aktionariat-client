@@ -25,3 +25,7 @@ npm test
 ```
 
 Node.js 20+. Do not commit `.env`.
+
+Every pull request and every push to `main` runs `npm test` on Node 20 and 24 on GitHub-hosted runners
+(`.github/workflows/ci.yml`). The workflow gets no `DFX_ACCESS_TOKEN`, so the live suites skip there; run them locally
+with a token as above.

@@ -1,0 +1,40 @@
+# Checks of every pull request and of every push to main.
+# Runs on GitHub-hosted runners only. No job reads a secret and the token is read-only, so pull requests from forks
+# get nothing. Without DFX_ACCESS_TOKEN the live suites skip and `npm test` proves that the tests load and the
+# offline parts pass; never pass a token to this workflow. Keep every run under ten minutes.
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        # The lowest version of engines.node and the current LTS.
+        node: [20, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          # No dependencies and no lockfile: nothing to cache.
+          package-manager-cache: false
+      - run: npm test
