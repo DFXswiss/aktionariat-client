@@ -16,6 +16,8 @@ Status `state`: `NotStarted` (has `url`; send the browser there, with no Sumsub 
 
 The status routes are on production at `https://api.dfx.swiss`.
 
+The development API host is `https://dev.api.dfx.swiss` (sign-message prefix `[dev]_`; production has none).
+
 ## Tests
 
 ```bash

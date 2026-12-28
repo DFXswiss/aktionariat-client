@@ -21,7 +21,8 @@ Do not omit it. Do not send `Aktionariat` or `DFX`.
 
 The status routes are on production.
 
-- Production: `https://api.dfx.swiss`
+- Production: `https://api.dfx.swiss` (no sign-message prefix)
+- Development: `https://dev.api.dfx.swiss` (sign-message prefix `[dev]_`)
 - Swagger: [https://api.dfx.swiss/swagger](https://api.dfx.swiss/swagger)
 
 ---
@@ -53,7 +54,7 @@ Do not call `GET /v1/auth/challenge`.
 GET /v1/auth/signMessage?address=0xOperator
 ```
 
-Sign the returned `message` (EIP-191 personal_sign). Non-production prefixes `[dev]_` or `[loc]_`.
+Sign the returned `message` (EIP-191 personal_sign). Non-production prefixes `[dev]_` or `[loc]_`. Development’s host is `https://dev.api.dfx.swiss`.
 
 ### 1.2 signUp (once)
 
